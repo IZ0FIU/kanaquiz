@@ -23,6 +23,16 @@ A small, dependency-free desktop app written in Python + Tkinter.
 
 ## Installation
 
+### Fedora (COPR repository)
+
+Packages for current Fedora releases (x86_64 and aarch64) are built in the
+[COPR repository](https://copr.fedorainfracloud.org/coprs/onimatsu/kanaquiz/):
+
+```bash
+sudo dnf copr enable onimatsu/kanaquiz
+sudo dnf install kanaquiz
+```
+
 ### AppImage (recommended)
 
 Download the latest `KanaQuiz-<version>-x86_64.AppImage` from the
