@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.IZ0FIU.KanaQuiz</id>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>KanaQuiz</name>
+  <summary>Learn hiragana and katakana with quizzes</summary>
+  <summary xml:lang="it">Impara hiragana e katakana con quiz</summary>
+
+  <developer id="io.github.iz0fiu">
+    <name>IZ0FIU</name>
+  </developer>
+
+  <description>
+    <p>
+      KanaQuiz helps you learn the Japanese syllabaries, hiragana and katakana,
+      through multiple-choice quizzes.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Hiragana, katakana and mixed script modes</li>
+      <li>Hiragana to romaji and romaji to hiragana quiz directions</li>
+      <li>Gojūon table with per-character mastery colours</li>
+      <li>Extended groups: dakuten and yōon (きゃ, しゃ, …)</li>
+      <li>Simplified spaced repetition: missed characters come back sooner</li>
+      <li>Exam mode with a countdown timer</li>
+      <li>Keyboard shortcuts (1–6 to answer, M to switch mode)</li>
+      <li>Progress is saved automatically; interface in English and Italian</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.IZ0FIU.KanaQuiz.desktop</launchable>
+
+  <url type="homepage">https://github.com/IZ0FIU/kanaquiz</url>
+  <url type="bugtracker">https://github.com/IZ0FIU/kanaquiz/issues</url>
+  <url type="vcs-browser">https://github.com/IZ0FIU/kanaquiz</url>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.0.0" date="2026-12-28">
+      <description>
+        <p>First public release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

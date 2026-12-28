@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=KanaQuiz
+Comment=Learn hiragana and katakana with quizzes
+Comment[it]=Impara hiragana e katakana con quiz
+Exec=kanaquiz
+Icon=io.github.IZ0FIU.KanaQuiz
+Terminal=false
+Type=Application
+Categories=Education;
+Keywords=japanese;kana;hiragana;katakana;learn;quiz;
+Keywords[it]=giapponese;kana;hiragana;katakana;imparare;quiz;
+StartupNotify=true

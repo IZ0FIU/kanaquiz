@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+AppDir/
+*.AppImage
+*.flatpak
+.flatpak-builder/
+repo/
+*.log
+kanaquiz_save*.json
+hiragana_save*.json
