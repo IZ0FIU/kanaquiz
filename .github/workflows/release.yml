@@ -38,3 +38,35 @@ jobs:
         with:
           files: dist/*.AppImage
           generate_release_notes: true
+
+  rpm:
+    runs-on: ubuntu-22.04
+    container: fedora:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install RPM build tools
+        run: dnf install -y rpm-build python3-devel pyproject-rpm-macros desktop-file-utils libappstream-glib
+
+      - name: Build RPM
+        run: |
+          mkdir -p ~/rpmbuild/{SOURCES,SPECS,RPMS,SRPMS}
+          VERSION=$(python3 -c 'import kanaquiz; print(kanaquiz.__version__)')
+          git archive --format=tar.gz --prefix="kanaquiz-${VERSION}/" -o ~/rpmbuild/SOURCES/kanaquiz-${VERSION}.tar.gz HEAD
+          rpmbuild -ba packaging/kanaquiz.spec --define "_topdir $HOME/rpmbuild"
+
+      - name: Upload RPM artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: KanaQuiz-RPM
+          path: |
+            ~/rpmbuild/RPMS/noarch/*.rpm
+            ~/rpmbuild/SRPMS/*.rpm
+
+      - name: Attach RPM to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ~/rpmbuild/RPMS/noarch/*.rpm
+            ~/rpmbuild/SRPMS/*.rpm

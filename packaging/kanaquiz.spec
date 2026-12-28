@@ -1,0 +1,55 @@
+Name:           kanaquiz
+Version:        1.0.0
+Release:        1%{?dist}
+Summary:        Learn hiragana and katakana with quizzes
+
+License:        MIT
+URL:            https://github.com/IZ0FIU/kanaquiz
+Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+
+BuildArch:      noarch
+BuildRequires:  python3-devel
+BuildRequires:  pyproject-rpm-macros
+BuildRequires:  desktop-file-utils
+BuildRequires:  libappstream-glib
+
+Requires:       python3-tkinter
+
+%description
+KanaQuiz helps you learn the Japanese syllabaries, hiragana and katakana,
+through multiple-choice quizzes. It includes hiragana, katakana and mixed
+script modes, two quiz directions, a gojūon table with mastery colours,
+dakuten and yōon groups, simplified spaced repetition, an exam mode with
+timer and a bilingual (English/Italian) interface.
+
+%prep
+%autosetup
+
+%build
+%pyproject_wheel
+
+%install
+%pyproject_install
+%pyproject_save_files 'kanaquiz*'
+
+install -Dpm0644 packaging/io.github.IZ0FIU.KanaQuiz.desktop \
+    %{buildroot}%{_datadir}/applications/io.github.IZ0FIU.KanaQuiz.desktop
+install -Dpm0644 packaging/io.github.IZ0FIU.KanaQuiz.metainfo.xml \
+    %{buildroot}%{_metainfodir}/io.github.IZ0FIU.KanaQuiz.metainfo.xml
+install -Dpm0644 assets/io.github.IZ0FIU.KanaQuiz-256.png \
+    %{buildroot}%{_datadir}/icons/hicolor/256x256/apps/io.github.IZ0FIU.KanaQuiz.png
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/io.github.IZ0FIU.KanaQuiz.desktop
+appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/io.github.IZ0FIU.KanaQuiz.metainfo.xml
+
+%files -f %{pyproject_files}
+%license LICENSE
+%doc README.md
+%{_datadir}/applications/io.github.IZ0FIU.KanaQuiz.desktop
+%{_metainfodir}/io.github.IZ0FIU.KanaQuiz.metainfo.xml
+%{_datadir}/icons/hicolor/256x256/apps/io.github.IZ0FIU.KanaQuiz.png
+
+%changelog
+* Mon Dec 28 2026 IZ0FIU - 1.0.0-1
+- Initial package
