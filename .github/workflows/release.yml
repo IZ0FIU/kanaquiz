@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install RPM build tools
-        run: dnf install -y rpm-build python3-devel pyproject-rpm-macros desktop-file-utils libappstream-glib
+        run: dnf install -y git rpm-build python3-devel pyproject-rpm-macros desktop-file-utils libappstream-glib
 
       - name: Build RPM
         run: |
