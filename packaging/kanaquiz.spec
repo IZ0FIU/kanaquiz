@@ -47,6 +47,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/io.github.IZ0F
 %files -f %{pyproject_files}
 %license LICENSE
 %doc README.md
+%{_bindir}/kanaquiz
 %{_datadir}/applications/io.github.IZ0FIU.KanaQuiz.desktop
 %{_metainfodir}/io.github.IZ0FIU.KanaQuiz.metainfo.xml
 %{_datadir}/icons/hicolor/256x256/apps/io.github.IZ0FIU.KanaQuiz.png
