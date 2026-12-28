@@ -50,10 +50,13 @@ jobs:
 
       - name: Build RPM
         run: |
-          mkdir -p ~/rpmbuild/{SOURCES,SPECS,RPMS,SRPMS}
+          { mkdir -p ~/rpmbuild/{SOURCES,SPECS,RPMS,SRPMS}
           VERSION=$(python3 -c 'import kanaquiz; print(kanaquiz.__version__)')
-          git archive --format=tar.gz --prefix="kanaquiz-${VERSION}/" -o ~/rpmbuild/SOURCES/kanaquiz-${VERSION}.tar.gz HEAD
-          rpmbuild -ba packaging/kanaquiz.spec --define "_topdir $HOME/rpmbuild"
+          tar --exclude-vcs --exclude='__pycache__' --exclude='*.pyc' \
+              --exclude='./dist' --exclude='./build' --exclude='*.egg-info' \
+              --transform="s,^\./,kanaquiz-${VERSION}/," \
+              -czf ~/rpmbuild/SOURCES/kanaquiz-${VERSION}.tar.gz .
+          rpmbuild -ba packaging/kanaquiz.spec --define "_topdir $HOME/rpmbuild"; }
 
       - name: Upload RPM artifacts
         uses: actions/upload-artifact@v4
