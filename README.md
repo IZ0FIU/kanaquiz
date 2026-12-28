@@ -3,7 +3,7 @@
 Learn the Japanese syllabaries — **hiragana** and **katakana** — with multiple-choice quizzes.
 A small, dependency-free desktop app written in Python + Tkinter.
 
-![KanaQuiz icon](assets/io.github.IZ0FIU.KanaQuiz-256.png)
+![KanaQuiz icon](assets/io.github.iz0fiu.KanaQuiz-256.png)
 
 ![KanaQuiz screenshot](docs/screenshots/quiz-en.png)
 
@@ -98,7 +98,7 @@ kanaquiz/
 ```
 
 To release: bump the version in `kanaquiz/__init__.py`, `pyproject.toml`,
-`packaging/kanaquiz.spec` and `packaging/io.github.IZ0FIU.KanaQuiz.metainfo.xml`,
+`packaging/kanaquiz.spec` and `packaging/io.github.iz0fiu.KanaQuiz.metainfo.xml`,
 commit, push `main`, then push a tag:
 
 ```bash

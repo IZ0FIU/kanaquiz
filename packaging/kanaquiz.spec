@@ -1,5 +1,5 @@
 Name:           kanaquiz
-Version:        1.0.1
+Version:        1.0.2
 Release:        1%{?dist}
 Summary:        Learn hiragana and katakana with quizzes
 
@@ -34,26 +34,29 @@ timer and a bilingual (English/Italian) interface.
 %pyproject_install
 %pyproject_save_files 'kanaquiz*'
 
-install -Dpm0644 packaging/io.github.IZ0FIU.KanaQuiz.desktop \
-    %{buildroot}%{_datadir}/applications/io.github.IZ0FIU.KanaQuiz.desktop
-install -Dpm0644 packaging/io.github.IZ0FIU.KanaQuiz.metainfo.xml \
-    %{buildroot}%{_metainfodir}/io.github.IZ0FIU.KanaQuiz.metainfo.xml
-install -Dpm0644 assets/io.github.IZ0FIU.KanaQuiz-256.png \
-    %{buildroot}%{_datadir}/icons/hicolor/256x256/apps/io.github.IZ0FIU.KanaQuiz.png
+install -Dpm0644 packaging/io.github.iz0fiu.KanaQuiz.desktop \
+    %{buildroot}%{_datadir}/applications/io.github.iz0fiu.KanaQuiz.desktop
+install -Dpm0644 packaging/io.github.iz0fiu.KanaQuiz.metainfo.xml \
+    %{buildroot}%{_metainfodir}/io.github.iz0fiu.KanaQuiz.metainfo.xml
+install -Dpm0644 assets/io.github.iz0fiu.KanaQuiz-256.png \
+    %{buildroot}%{_datadir}/icons/hicolor/256x256/apps/io.github.iz0fiu.KanaQuiz.png
 
 %check
-desktop-file-validate %{buildroot}%{_datadir}/applications/io.github.IZ0FIU.KanaQuiz.desktop
-appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/io.github.IZ0FIU.KanaQuiz.metainfo.xml
+desktop-file-validate %{buildroot}%{_datadir}/applications/io.github.iz0fiu.KanaQuiz.desktop
+appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/io.github.iz0fiu.KanaQuiz.metainfo.xml
 
 %files -f %{pyproject_files}
 %license LICENSE
 %doc README.md
 %{_bindir}/kanaquiz
-%{_datadir}/applications/io.github.IZ0FIU.KanaQuiz.desktop
-%{_metainfodir}/io.github.IZ0FIU.KanaQuiz.metainfo.xml
-%{_datadir}/icons/hicolor/256x256/apps/io.github.IZ0FIU.KanaQuiz.png
+%{_datadir}/applications/io.github.iz0fiu.KanaQuiz.desktop
+%{_metainfodir}/io.github.iz0fiu.KanaQuiz.metainfo.xml
+%{_datadir}/icons/hicolor/256x256/apps/io.github.iz0fiu.KanaQuiz.png
 
 %changelog
+* Mon Dec 28 2026 IZ0FIU - 1.0.2-1
+- Use lowercase application ID io.github.iz0fiu.KanaQuiz
+
 * Mon Dec 28 2026 IZ0FIU - 1.0.1-1
 - Add AppStream screenshots (English and Italian)
 

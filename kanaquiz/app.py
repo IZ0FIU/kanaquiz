@@ -120,7 +120,7 @@ class KanaQuizApp:
             (f for f in FONT_FALLBACKS if f in families), "Helvetica"
         )
 
-        icon = resource_path("assets", "io.github.IZ0FIU.KanaQuiz.png")
+        icon = resource_path("assets", "io.github.iz0fiu.KanaQuiz.png")
         try:
             if os.path.exists(icon):
                 self._icon = tk.PhotoImage(file=icon)

@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-APP_ID="io.github.IZ0FIU.KanaQuiz"
+APP_ID="io.github.iz0fiu.KanaQuiz"
 VERSION="$(python3 -c 'import kanaquiz; print(kanaquiz.__version__)')"
 ARCH="$(uname -m)"
 APPDIR="$ROOT/AppDir"
@@ -19,7 +19,7 @@ python3 -m PyInstaller \
     --noconfirm --clean --onedir --windowed \
     --name kanaquiz \
     --paths "$ROOT" \
-    --add-data "$ROOT/assets/io.github.IZ0FIU.KanaQuiz.png:assets" \
+    --add-data "$ROOT/assets/io.github.iz0fiu.KanaQuiz.png:assets" \
     --workpath "$ROOT/build/pyinstaller" \
     --specpath "$ROOT/build" \
     --distpath "$ROOT/dist/pyinstaller" \
@@ -36,8 +36,8 @@ cp -a "$ROOT/dist/pyinstaller/kanaquiz" "$APPDIR/usr/bin/kanaquiz"
 cp "$ROOT/packaging/$APP_ID.desktop" "$APPDIR/$APP_ID.desktop"
 cp "$ROOT/packaging/$APP_ID.desktop" "$APPDIR/usr/share/applications/$APP_ID.desktop"
 cp "$ROOT/packaging/$APP_ID.metainfo.xml" "$APPDIR/usr/share/metainfo/$APP_ID.metainfo.xml"
-cp "$ROOT/assets/io.github.IZ0FIU.KanaQuiz-256.png" "$APPDIR/$APP_ID.png"
-cp "$ROOT/assets/io.github.IZ0FIU.KanaQuiz-256.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/$APP_ID.png"
+cp "$ROOT/assets/io.github.iz0fiu.KanaQuiz-256.png" "$APPDIR/$APP_ID.png"
+cp "$ROOT/assets/io.github.iz0fiu.KanaQuiz-256.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/$APP_ID.png"
 
 cat > "$APPDIR/AppRun" <<'EOF'
 #!/bin/sh

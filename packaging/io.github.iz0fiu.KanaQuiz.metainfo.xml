@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.IZ0FIU.KanaQuiz</id>
+  <id>io.github.iz0fiu.KanaQuiz</id>
 
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
@@ -44,7 +44,7 @@
     </ul>
   </description>
 
-  <launchable type="desktop-id">io.github.IZ0FIU.KanaQuiz.desktop</launchable>
+  <launchable type="desktop-id">io.github.iz0fiu.KanaQuiz.desktop</launchable>
 
   <url type="homepage">https://github.com/IZ0FIU/kanaquiz</url>
   <url type="bugtracker">https://github.com/IZ0FIU/kanaquiz/issues</url>
@@ -73,6 +73,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.0.2" date="2026-12-28">
+      <description>
+        <p>Updated the application identifier for better integration with Flatpak and software centers.</p>
+      </description>
+    </release>
     <release version="1.0.1" date="2026-12-28">
       <description>
         <p>Added application screenshots and Italian translations to the AppStream metadata.</p>
