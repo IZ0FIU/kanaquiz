@@ -11,3 +11,4 @@ repo/
 *.log
 kanaquiz_save*.json
 hiragana_save*.json
+.copr/sources/
