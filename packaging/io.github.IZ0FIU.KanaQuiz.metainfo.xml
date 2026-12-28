@@ -18,16 +18,29 @@
       KanaQuiz helps you learn the Japanese syllabaries, hiragana and katakana,
       through multiple-choice quizzes.
     </p>
+    <p xml:lang="it">
+      KanaQuiz aiuta a imparare i sillabari giapponesi, hiragana e katakana,
+      con quiz a scelta multipla.
+    </p>
     <p>Features:</p>
+    <p xml:lang="it">Funzionalità:</p>
     <ul>
       <li>Hiragana, katakana and mixed script modes</li>
+      <li xml:lang="it">Modalità hiragana, katakana e misto</li>
       <li>Hiragana to romaji and romaji to hiragana quiz directions</li>
+      <li xml:lang="it">Quiz da hiragana a romaji e da romaji a hiragana</li>
       <li>Gojūon table with per-character mastery colours</li>
+      <li xml:lang="it">Tabella gojūon con colori di padronanza per ogni carattere</li>
       <li>Extended groups: dakuten and yōon (きゃ, しゃ, …)</li>
+      <li xml:lang="it">Gruppi estesi: dakuten e yōon (きゃ, しゃ, …)</li>
       <li>Simplified spaced repetition: missed characters come back sooner</li>
+      <li xml:lang="it">Ripetizione dilazionata semplificata: i caratteri sbagliati tornano prima</li>
       <li>Exam mode with a countdown timer</li>
+      <li xml:lang="it">Modalità esame con conto alla rovescia</li>
       <li>Keyboard shortcuts (1–6 to answer, M to switch mode)</li>
+      <li xml:lang="it">Scorciatoie da tastiera (1–6 per rispondere, M per cambiare modalità)</li>
       <li>Progress is saved automatically; interface in English and Italian</li>
+      <li xml:lang="it">Progressi salvati automaticamente; interfaccia in inglese e italiano</li>
     </ul>
   </description>
 
@@ -42,9 +55,29 @@
     <control>keyboard</control>
   </supports>
 
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/IZ0FIU/kanaquiz/v1.0.1/docs/screenshots/quiz-en.png</image>
+      <caption>Multiple-choice quiz with six answer options</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/IZ0FIU/kanaquiz/v1.0.1/docs/screenshots/correct-en.png</image>
+      <caption>Instant feedback and session statistics</caption>
+    </screenshot>
+    <screenshot xml:lang="it">
+      <image>https://raw.githubusercontent.com/IZ0FIU/kanaquiz/v1.0.1/docs/screenshots/quiz-it.png</image>
+      <caption xml:lang="it">Interfaccia e feedback in italiano</caption>
+    </screenshot>
+  </screenshots>
+
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.0.1" date="2026-12-28">
+      <description>
+        <p>Added application screenshots and Italian translations to the AppStream metadata.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-28">
       <description>
         <p>First public release.</p>

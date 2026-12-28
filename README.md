@@ -5,6 +5,8 @@ A small, dependency-free desktop app written in Python + Tkinter.
 
 ![KanaQuiz icon](assets/io.github.IZ0FIU.KanaQuiz-256.png)
 
+![KanaQuiz screenshot](docs/screenshots/quiz-en.png)
+
 ## Features
 
 - **Hiragana, Katakana and Mixed** script modes
@@ -95,14 +97,18 @@ kanaquiz/
 └── .github/workflows # CI: AppImage build + GitHub Release on tags
 ```
 
-To release: bump `__version__` in `kanaquiz/__init__.py` and `version` in
-`pyproject.toml`, commit, then push a tag:
+To release: bump the version in `kanaquiz/__init__.py`, `pyproject.toml`,
+`packaging/kanaquiz.spec` and `packaging/io.github.IZ0FIU.KanaQuiz.metainfo.xml`,
+commit, push `main`, then push a tag:
 
 ```bash
-git tag v1.0.0 && git push origin v1.0.0
+git tag v1.0.1 && git push origin v1.0.1
 ```
 
-GitHub Actions builds the AppImage and attaches it to the release.
+GitHub Actions builds the AppImage and RPMs and attaches them to the release;
+the COPR repository rebuilds automatically on every push to `main` and on tags.
+When updating screenshots, upload the new files and update the image URLs in
+the metainfo to point to the new tag.
 
 ## License
 
