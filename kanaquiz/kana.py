@@ -78,23 +78,67 @@ FONT_FALLBACKS = [
     "MS Gothic", "IPAPGothic", "TakaoGothic", "VL PGothic",
     "Droid Sans Fallback", "DejaVu Sans", "Helvetica",
 ]
-QUESTION_FONT_SIZE = 120
+
+# Serif Japanese font used for the big kana (elegant, "studio" look).
+KANA_FONT_FALLBACKS = [
+    "Noto Serif CJK JP", "Noto Serif JP", "Yu Mincho", "YuMincho",
+    "Hiragino Mincho ProN", "MS Mincho", "IPAMincho", "TakaoMincho",
+    "Droid Sans Japanese", *FONT_FALLBACKS,
+]
+
+# UI font (latin labels, buttons, stats).
+UI_FONT_FALLBACKS = [
+    "Noto Sans", "Cantarell", "Segoe UI", "Helvetica Neue", "DejaVu Sans",
+    "Liberation Sans", "Arial", "Helvetica",
+]
+
+QUESTION_FONT_SIZE = 134
 FEEDBACK_DELAY_MS = 900
 EXAM_SECONDS = 7
 LEVEL_MAX = 5
 SESSION_WINDOW = 15
 SESSION_ACCURACY = 0.85
 
-COLOR_BG = "#F4F1EA"
-COLOR_CELL_OFF = "#D8D4CC"
-COLOR_L0 = "#E57373"
-COLOR_L1 = "#FFB74D"
-COLOR_L2 = "#FFF176"
-COLOR_L3 = "#AED581"
-COLOR_L4 = "#81C784"
-COLOR_L5 = "#4CAF50"
-CORRECT_GREEN = "#2E7D32"
-WRONG_RED = "#C62828"
+# ------------------------------ Dark theme ---------------------------------
+COLOR_BG = "#0B1220"
+COLOR_SURFACE = "#101B2E"
+COLOR_SURFACE_2 = "#111B2D"
+COLOR_SURFACE_HOVER = "#1C2B4C"
+COLOR_BORDER = "#1D2C45"
+COLOR_BORDER_SOFT = "#1F2E47"
+COLOR_TEXT = "#E2E8F0"
+COLOR_TEXT_STRONG = "#F8FAFC"
+COLOR_MUTED = "#8C9DB8"
+COLOR_CHIP = "#94A3B8"
+COLOR_DIM = "#5B6B85"
+COLOR_ACCENT = "#6366F1"
+COLOR_ACCENT_SOFT = "#818CF8"
+COLOR_ACCENT_TEXT = "#E0E7FF"
+COLOR_ACCENT_BORDER = "#37477E"
+COLOR_ACCENT_BG = "#141F3A"
+COLOR_CYAN = "#38BDF8"
+COLOR_AMBER = "#FBBF24"
+
+# Feedback colours
+CORRECT_GREEN = "#4ADE80"
+WRONG_RED = "#F87171"
+CORRECT_BG = "#14532D"
+CORRECT_BORDER = "#34D399"
+CORRECT_TEXT = "#DCFCE7"
+WRONG_BG = "#4C1D1D"
+WRONG_BORDER = "#F87171"
+WRONG_TEXT = "#FEE2E2"
+
+# Gojuon table cells (muted mastery palette for the dark background)
+COLOR_CELL_OFF = "#16233A"
+COLOR_CELL_OFF_FG = "#64748B"
+COLOR_L0 = "#8E3F3F"
+COLOR_L1 = "#8A5A2B"
+COLOR_L2 = "#7C7426"
+COLOR_L3 = "#4E7A3F"
+COLOR_L4 = "#3F7F55"
+COLOR_L5 = "#2F8F5B"
+COLOR_TABLE_FG = "#F8FAFC"
 
 LEVEL_COLORS = {
     0: COLOR_L0, 1: COLOR_L1, 2: COLOR_L2, 3: COLOR_L3, 4: COLOR_L4, 5: COLOR_L5,

@@ -20,8 +20,9 @@ A small, dependency-free desktop app written in Python + Tkinter.
 - **Automatic suggestion** of the next group when accuracy is high
 - **Keyboard**: `1`–`6` (top row or keypad) to answer, `M` to toggle the quiz direction
 - **Auto-save** on exit; progress stored in `~/.local/share/kanaquiz/`
-- **Interface in English and Italian** (auto-detected from system locale, switchable with 🌐)
-- Accessible UI: colour feedback on buttons, font with Japanese glyphs auto-detected
+- **Modern dark interface** with serif CJK kana, rounded cards, hover states and clear colour feedback
+- **Interface in English and Italian** (auto-detected from system locale, switchable from the top bar)
+- Accessible UI: high-contrast colours, keyboard hints and Japanese font auto-detected
 
 ## Installation
 

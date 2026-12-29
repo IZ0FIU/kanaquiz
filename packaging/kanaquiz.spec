@@ -1,5 +1,5 @@
 Name:           kanaquiz
-Version:        1.0.2
+Version:        1.1.0
 Release:        1%{?dist}
 Summary:        Learn hiragana and katakana with quizzes
 
@@ -54,6 +54,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/io.github.iz0f
 %{_datadir}/icons/hicolor/256x256/apps/io.github.iz0fiu.KanaQuiz.png
 
 %changelog
+* Tue Dec 29 2026 IZ0FIU - 1.1.0-1
+- New dark interface with serif kana and redesigned controls
+
 * Mon Dec 28 2026 IZ0FIU - 1.0.2-1
 - Use lowercase application ID io.github.iz0fiu.KanaQuiz
 
