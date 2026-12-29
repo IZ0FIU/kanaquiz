@@ -57,15 +57,15 @@
 
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/IZ0FIU/kanaquiz/v1.1.0/docs/screenshots/quiz-en.png</image>
+      <image>https://raw.githubusercontent.com/IZ0FIU/kanaquiz/v1.1.1/docs/screenshots/quiz-en.png</image>
       <caption>Multiple-choice quiz with six answer options</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/IZ0FIU/kanaquiz/v1.1.0/docs/screenshots/correct-en.png</image>
+      <image>https://raw.githubusercontent.com/IZ0FIU/kanaquiz/v1.1.1/docs/screenshots/correct-en.png</image>
       <caption>Instant feedback and session statistics</caption>
     </screenshot>
     <screenshot xml:lang="it">
-      <image>https://raw.githubusercontent.com/IZ0FIU/kanaquiz/v1.1.0/docs/screenshots/quiz-it.png</image>
+      <image>https://raw.githubusercontent.com/IZ0FIU/kanaquiz/v1.1.1/docs/screenshots/quiz-it.png</image>
       <caption xml:lang="it">Interfaccia e feedback in italiano</caption>
     </screenshot>
   </screenshots>
@@ -73,6 +73,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.1.1" date="2026-12-29">
+      <description>
+        <p>Fixed text clipping on HiDPI X11 desktops and made answer buttons and controls larger for easier reading and clicking.</p>
+      </description>
+    </release>
     <release version="1.1.0" date="2026-12-29">
       <description>
         <p>New dark interface with a cleaner, more professional layout, a serif Japanese font for the kana and redesigned answer cards, statistics and controls.</p>

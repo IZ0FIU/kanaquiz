@@ -36,6 +36,11 @@ sudo dnf copr enable onimatsu/kanaquiz
 sudo dnf install kanaquiz
 ```
 
+### Windows (portable zip)
+
+Download `KanaQuiz-<version>-windows-x64.zip` from the [Releases](../../releases) page,
+unzip it and run `KanaQuiz.exe`.
+
 ### AppImage (recommended)
 
 Download the latest `KanaQuiz-<version>-x86_64.AppImage` from the

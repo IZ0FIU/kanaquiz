@@ -5,6 +5,9 @@ import json
 import math
 import os
 import random
+import re
+import shutil
+import subprocess
 import sys
 import tkinter as tk
 from tkinter import ttk, messagebox, font as tkfont
@@ -39,6 +42,74 @@ TEXT_STRONG = COLOR_TEXT_STRONG
 MUTED = COLOR_MUTED
 ACCENT = COLOR_ACCENT
 ACCENT_SOFT = COLOR_ACCENT_SOFT
+
+
+def _xft_dpi_from_xlib():
+    """Read Xft.dpi from the X RESOURCE_MANAGER property (no xrdb needed)."""
+    try:
+        import ctypes
+        lib = ctypes.CDLL("libX11.so.6")
+        lib.XOpenDisplay.restype = ctypes.c_void_p
+        lib.XOpenDisplay.argtypes = [ctypes.c_char_p]
+        dpy = lib.XOpenDisplay(None)
+        if not dpy:
+            return None
+        try:
+            lib.XDefaultRootWindow.restype = ctypes.c_ulong
+            lib.XDefaultRootWindow.argtypes = [ctypes.c_void_p]
+            root = lib.XDefaultRootWindow(dpy)
+            lib.XInternAtom.restype = ctypes.c_ulong
+            lib.XInternAtom.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
+            atom = lib.XInternAtom(dpy, b"RESOURCE_MANAGER", 0)
+            actual_type = ctypes.c_ulong()
+            actual_format = ctypes.c_int()
+            nitems = ctypes.c_ulong()
+            bytes_after = ctypes.c_ulong()
+            prop = ctypes.c_void_p()
+            lib.XGetWindowProperty.restype = ctypes.c_int
+            lib.XGetWindowProperty.argtypes = [
+                ctypes.c_void_p, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_long,
+                ctypes.c_long, ctypes.c_int, ctypes.c_ulong,
+                ctypes.POINTER(ctypes.c_ulong), ctypes.POINTER(ctypes.c_int),
+                ctypes.POINTER(ctypes.c_ulong), ctypes.POINTER(ctypes.c_ulong),
+                ctypes.POINTER(ctypes.c_void_p),
+            ]
+            status = lib.XGetWindowProperty(
+                dpy, root, atom, 0, 2048, 0, 0,
+                ctypes.byref(actual_type), ctypes.byref(actual_format),
+                ctypes.byref(nitems), ctypes.byref(bytes_after),
+                ctypes.byref(prop))
+            text = ""
+            if status == 0 and prop.value:
+                text = ctypes.string_at(prop.value, nitems.value).decode(
+                    "latin-1", "ignore")
+                lib.XFree(prop)
+            match = re.search(r"Xft\.dpi\s*:\s*([0-9.]+)", text)
+            if match:
+                return float(match.group(1))
+        finally:
+            lib.XCloseDisplay.argtypes = [ctypes.c_void_p]
+            lib.XCloseDisplay(dpy)
+    except Exception:
+        pass
+    return None
+
+
+def _xft_dpi():
+    """Return the Xft DPI used to render point-sized fonts, or None."""
+    if sys.platform != "linux" or not os.environ.get("DISPLAY"):
+        return None
+    try:
+        if shutil.which("xrdb"):
+            out = subprocess.run(
+                ["xrdb", "-query"], capture_output=True, text=True, timeout=1.5,
+            ).stdout
+            match = re.search(r"Xft\.dpi\s*:\s*([0-9.]+)", out)
+            if match:
+                return float(match.group(1))
+    except Exception:
+        pass
+    return _xft_dpi_from_xlib()
 
 
 def user_data_dir():
@@ -193,16 +264,16 @@ class PillButton(tk.Canvas):
     }
 
     def __init__(self, parent, app, text="", command=None, *, icon=None,
-                 glyph=None, style="default", height=36, radius=9,
-                 padx=12, gap=6, font=None):
+                 glyph=None, style="default", height=40, radius=10,
+                 padx=14, gap=6, font=None):
         self.app = app
         self.dp = app.dp
         self._command = command
         self._text = text
         self._icon = icon
         self._glyph = glyph
-        self._glyph_font = app.font_kana(10.5, bold=True)
-        self._font = font or app.font_ui(9.5)
+        self._glyph_font = app.font_kana(11, bold=True)
+        self._font = font or app.font_ui(10)
         self._base_style = style
         self._style = style
         self._selected = False
@@ -211,7 +282,7 @@ class PillButton(tk.Canvas):
         self._radius = app.px(radius)
         self._padx = app.px(padx)
         self._gap = app.px(gap)
-        self._icon_size = app.px(15)
+        self._icon_size = app.px(16)
         self._font_measure = tkfont.Font(root=app.root, family=self._font[0],
                                          size=self._font[1], weight=self._font[2])
         self._glyph_measure = tkfont.Font(root=app.root,
@@ -308,7 +379,7 @@ class AnswerButton(tk.Canvas):
         self._enabled = True
         self._hover = False
         self._feedback = None
-        super().__init__(parent, width=app.px(220), height=app.px(72),
+        super().__init__(parent, width=app.px(230), height=app.px(84),
                          bg=COLOR_BG, highlightthickness=0, bd=0,
                          cursor="hand2")
         self.bind("<Configure>", lambda e: self._redraw())
@@ -382,18 +453,18 @@ class AnswerButton(tk.Canvas):
             bg, border, fg = CARD, "#1E2D46", TEXT
             badge_bg, badge_border, badge_fg = "#0B1424", "#22314B", "#7C8AA3"
         self.delete("all")
-        _round_rect(self, 0.5, 0.5, w - 0.5, h - 0.5, 14 * dp,
+        _round_rect(self, 0.5, 0.5, w - 0.5, h - 0.5, 15 * dp,
                     fill=bg, outline=border, width=1)
-        badge = 22 * dp
-        bx = 12 * dp
+        badge = 24 * dp
+        bx = 13 * dp
         by = (h - badge) / 2.0
-        _round_rect(self, bx, by, bx + badge, by + badge, 6 * dp,
+        _round_rect(self, bx, by, bx + badge, by + badge, 7 * dp,
                     fill=badge_bg, outline=badge_border, width=1)
         self.create_text(bx + badge / 2.0, by + badge / 2.0 - 0.5 * dp,
                          text=str(self.index + 1),
-                         font=self.app.font_ui(8, bold=True), fill=badge_fg)
-        font = (self.app.font_kana(16.5, bold=True) if self._kana
-                else self.app.font_ui(15.5, bold=True))
+                         font=self.app.font_ui(9, bold=True), fill=badge_fg)
+        font = (self.app.font_kana(18, bold=True) if self._kana
+                else self.app.font_ui(17, bold=True))
         self.create_text(w / 2.0, h / 2.0 - 0.5 * dp, text=self._text,
                          font=font, fill=fg)
 
@@ -525,7 +596,7 @@ class KanaQuizApp:
         self.root.configure(bg=COLOR_BG)
 
         self._setup_theme()
-        self.root.minsize(self.px(860), self.px(650))
+        self.root.minsize(self.px(880), self.px(690))
         self.load_state()
         self.tr = Translator(self.lang)
 
@@ -574,8 +645,18 @@ class KanaQuizApp:
     # ------------------------------ Theme ----------------------------------
 
     def _setup_theme(self):
+        # On X11 Tk 8.6 may report a ``tk scaling`` that ignores Xft.dpi, while
+        # point-sized fonts are actually rendered at the Xft DPI (e.g. 192 on
+        # HiDPI / 200% desktops).  Scale our widget geometry with the same
+        # pixel-per-point ratio the fonts really use, otherwise text is drawn
+        # twice as large as its containers and gets clipped.
         scaling = float(self.root.tk.call("tk", "scaling"))
-        self.dp = max(0.75, min(3.0, scaling / (96.0 / 72.0)))
+        px_per_point = scaling
+        if self.root.tk.call("tk", "windowingsystem") == "x11":
+            xft_dpi = _xft_dpi()
+            if xft_dpi:
+                px_per_point = xft_dpi / 72.0
+        self.dp = max(0.75, min(4.0, px_per_point / (96.0 / 72.0)))
         self._measure_fonts = {}
 
         families = set(tkfont.families(self.root))
@@ -725,13 +806,17 @@ class KanaQuizApp:
         controls = tk.Frame(topbar, bg=COLOR_BG)
         controls.pack(side=tk.RIGHT)
         self.lang_btn = PillButton(controls, self, command=self.cycle_language,
-                                   icon="globe", style="default")
+                                   icon="globe", style="default", height=40,
+                                   padx=14)
         self.exam_btn = PillButton(controls, self, command=self.toggle_exam,
-                                   icon="clock", style="default")
+                                   icon="clock", style="default", height=40,
+                                   padx=14)
         self.script_btn = PillButton(controls, self, command=self.cycle_script,
-                                     glyph="あ", style="strong")
+                                     glyph="あ", style="strong", height=40,
+                                     padx=14)
         self.mode_btn = PillButton(controls, self, command=self.toggle_mode,
-                                   icon="swap", style="strong")
+                                   icon="swap", style="strong", height=40,
+                                   padx=14)
         for btn in (self.lang_btn, self.exam_btn, self.script_btn, self.mode_btn):
             btn.pack(side=tk.LEFT, padx=(0, self.px(8)))
 
@@ -833,11 +918,11 @@ class KanaQuizApp:
         actions = tk.Frame(status, bg=COLOR_BG)
         actions.pack(side=tk.RIGHT)
         self.table_btn = PillButton(actions, self, command=self.toggle_table,
-                                    icon="table", style="default", height=38,
-                                    padx=13)
+                                    icon="table", style="default", height=44,
+                                    padx=15)
         self.save_btn = PillButton(actions, self, command=self.save_and_quit,
-                                   icon="save", style="accent", height=38,
-                                   padx=13)
+                                   icon="save", style="accent", height=44,
+                                   padx=15)
         self.table_btn.pack(side=tk.LEFT, padx=(0, self.px(8)))
         self.save_btn.pack(side=tk.LEFT)
 
