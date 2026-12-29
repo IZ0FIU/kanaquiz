@@ -55,10 +55,11 @@ jobs:
         shell: pwsh
         run: |
           $version = python -c "import kanaquiz; print(kanaquiz.__version__)"
+          $icon = (Resolve-Path "assets\io.github.iz0fiu.KanaQuiz.png").Path
           python -m PyInstaller --noconfirm --clean --onedir --windowed `
             --name KanaQuiz `
             --paths . `
-            --add-data "assets/io.github.iz0fiu.KanaQuiz.png;assets" `
+            --add-data "$icon;assets" `
             --workpath build\pyinstaller `
             --specpath build `
             --distpath dist\pyinstaller `
